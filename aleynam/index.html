@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌙 Kutsal Tövbe Portalı 🌙</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(184, 134, 11, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #000428 0%, #004e92 100%);
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .clouds {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 100px;
+            animation: cloudFloat 30s linear infinite;
+        }
+
+        @keyframes cloudFloat {
+            0% { 
+                transform: translateX(-200px);
+                opacity: 0;
+            }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { 
+                transform: translateX(calc(100vw + 200px));
+                opacity: 0;
+            }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            z-index: 5;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: mysticalAppear 2s ease-out;
+        }
+
+        @keyframes mysticalAppear {
+            0% { 
+                opacity: 0;
+                transform: translateY(-50px) scale(0.8);
+            }
+            100% { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            color: #DAA520;
+            text-shadow: 
+                0 0 10px rgba(218, 165, 32, 0.8),
+                0 0 20px rgba(218, 165, 32, 0.6),
+                0 0 30px rgba(218, 165, 32, 0.4),
+                2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 15px;
+            animation: titleGlow 3s ease-in-out infinite;
+            letter-spacing: 4px;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { 
+                text-shadow: 
+                    0 0 10px rgba(218, 165, 32, 0.8),
+                    0 0 20px rgba(218, 165, 32, 0.6),
+                    0 0 30px rgba(218, 165, 32, 0.4);
+            }
+            50% { 
+                text-shadow: 
+                    0 0 20px rgba(218, 165, 32, 1),
+                    0 0 40px rgba(218, 165, 32, 0.8),
+                    0 0 60px rgba(218, 165, 32, 0.6),
+                    0 0 80px rgba(255, 215, 0, 0.4);
+            }
+        }
+
+        .subtitle-text {
+            font-size: 1.3rem;
+            color: #B8860B;
+            text-shadow: 0 0 10px rgba(184, 134, 11, 0.5);
+            font-style: italic;
+        }
+
+        .photo-shrine {
+            display: flex;
+            gap: 120px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .photo-pedestal {
+            position: relative;
+            animation: holyRotation 15s linear infinite;
+            filter: drop-shadow(0 0 30px rgba(218, 165, 32, 0.5));
+        }
+
+        .photo-pedestal:nth-child(2) {
+            animation-delay: -7.5s;
+            animation-direction: reverse;
+        }
+
+        @keyframes holyRotation {
+            0% { 
+                transform: rotate(0deg);
+            }
+            100% { 
+                transform: rotate(360deg);
+            }
+        }
+
+        .divine-frame {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 8px double #DAA520;
+            padding: 5px;
+            background: linear-gradient(45deg, 
+                rgba(218, 165, 32, 0.2) 0%, 
+                rgba(184, 134, 11, 0.1) 50%,
+                rgba(218, 165, 32, 0.2) 100%);
+            box-shadow: 
+                0 0 20px rgba(218, 165, 32, 0.6),
+                inset 0 0 20px rgba(218, 165, 32, 0.3),
+                0 0 40px rgba(218, 165, 32, 0.4);
+            position: relative;
+            animation: framePulse 4s ease-in-out infinite;
+        }
+
+        @keyframes framePulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 20px rgba(218, 165, 32, 0.6),
+                    inset 0 0 20px rgba(218, 165, 32, 0.3),
+                    0 0 40px rgba(218, 165, 32, 0.4);
+            }
+            50% {
+                box-shadow: 
+                    0 0 40px rgba(218, 165, 32, 0.9),
+                    inset 0 0 30px rgba(218, 165, 32, 0.5),
+                    0 0 60px rgba(218, 165, 32, 0.6);
+            }
+        }
+
+        .holy-photo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(218, 165, 32, 0.5);
+        }
+
+        .blessing-rays {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            pointer-events: none;
+        }
+
+        .ray {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 200px;
+            background: linear-gradient(to top, 
+                transparent 0%, 
+                rgba(218, 165, 32, 0.4) 50%, 
+                transparent 100%);
+            transform-origin: bottom center;
+            animation: rayRotate 8s linear infinite;
+        }
+
+        .ray:nth-child(2) { transform: rotate(45deg); }
+        .ray:nth-child(3) { transform: rotate(90deg); }
+        .ray:nth-child(4) { transform: rotate(135deg); }
+        .ray:nth-child(5) { transform: rotate(180deg); }
+        .ray:nth-child(6) { transform: rotate(225deg); }
+        .ray:nth-child(7) { transform: rotate(270deg); }
+        .ray:nth-child(8) { transform: rotate(315deg); }
+
+        @keyframes rayRotate {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+            100% { opacity: 0.3; }
+        }
+
+        .crescent {
+            position: fixed;
+            font-size: 100px;
+            animation: crescentFloat 20s ease-in-out infinite;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes crescentFloat {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(50px, -50px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, -100px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-50px, -50px) rotate(270deg);
+            }
+        }
+
+        .crescent:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .crescent:nth-child(2) { top: 20%; right: 15%; animation-delay: -5s; }
+        .crescent:nth-child(3) { bottom: 15%; left: 20%; animation-delay: -10s; }
+        .crescent:nth-child(4) { bottom: 10%; right: 10%; animation-delay: -15s; }
+
+        .bottom-text {
+            position: fixed;
+            bottom: 50px;
+            width: 100%;
+            text-align: center;
+            color: #DAA520;
+            font-size: 1.5rem;
+            z-index: 6;
+            text-shadow: 0 0 15px rgba(218, 165, 32, 0.8);
+            animation: breathe 4s ease-in-out infinite;
+            font-family: 'Georgia', serif;
+        }
+
+        @keyframes breathe {
+            0%, 100% { 
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        .music-btn {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(218, 165, 32, 0.15);
+            border: 3px solid #DAA520;
+            color: #DAA520;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            z-index: 10;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 25px rgba(218, 165, 32, 0.4);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .music-btn:hover {
+            background: rgba(218, 165, 32, 0.3);
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(218, 165, 32, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+                margin-top: 80px;
+            }
+            .divine-frame {
+                width: 200px;
+                height: 200px;
+            }
+            .photo-shrine {
+                gap: 50px;
+            }
+            .subtitle-text {
+                font-size: 0.9rem;
+            }
+            .bottom-text {
+                font-size: 1rem;
+                padding: 0 20px;
+                bottom: 30px;
+            }
+            .music-btn {
+                top: 15px;
+                right: 15px;
+                left: 15px;
+                padding: 12px 20px;
+                font-size: 0.9rem;
+                text-align: center;
+            }
+            .header {
+                margin-bottom: 40px;
+            }
+            .crescent {
+                font-size: 60px;
+            }
+            .blessing-rays {
+                width: 300px;
+                height: 300px;
+            }
+            .ray {
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 1.5rem;
+                margin-top: 70px;
+                letter-spacing: 2px;
+            }
+            .divine-frame {
+                width: 170px;
+                height: 170px;
+            }
+            .subtitle-text {
+                font-size: 0.8rem;
+            }
+            .photo-shrine {
+                gap: 30px;
+            }
+            .music-btn {
+                font-size: 0.85rem;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hilaller -->
+    <div class="crescent">🌙</div>
+    <div class="crescent">🌙</div>
+    <div class="crescent">🌙</div>
+    <div class="crescent">🌙</div>
+
+    <!-- Bulutlar -->
+    <div class="clouds" id="clouds"></div>
+
+    <!-- Müzik -->
+    <button class="music-btn" onclick="toggleMusic()">🎵 İLAHİ (Tıkla)</button>
+    <audio id="ilahi" loop>
+        <source src="music/AL ELİNE KALEMİ YAZ ALLAH'IN ADINI - CELAL KARATÜRE [svHpp1nvfco]_[cut_94sec].mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">⭐ KUTSAL TÖVBE PORTALI ⭐</h1>
+            <p class="subtitle-text">~ Sonsuz Af ve Merhamet Döngüsü ~</p>
+        </div>
+
+        <div class="photo-shrine">
+            <div class="photo-pedestal">
+                <div class="blessing-rays">
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                </div>
+                <div class="divine-frame">
+                    <img src="img/Gemini_Generated_Image_8qxh8t8qxh8t8qxh.png" 
+                         alt="Manevi Varlık 1" class="holy-photo">
+                </div>
+            </div>
+
+            <div class="photo-pedestal">
+                <div class="blessing-rays">
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                </div>
+                <div class="divine-frame">
+                    <img src="img/Gemini_Generated_Image_4l1tn14l1tn14l1t.png" 
+                         alt="Manevi Varlık 2" class="holy-photo">
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-text">
+            🌟 Estağfirullah Estağfirullah 🌟
+        </div>
+    </div>
+
+    <script>
+        // Bulutları oluştur
+        const cloudsContainer = document.getElementById('clouds');
+        for (let i = 0; i < 8; i++) {
+            const cloud = document.createElement('div');
+            cloud.className = 'cloud';
+            cloud.style.width = (Math.random() * 150 + 100) + 'px';
+            cloud.style.height = (Math.random() * 60 + 40) + 'px';
+            cloud.style.top = (Math.random() * 80) + '%';
+            cloud.style.animationDelay = (Math.random() * -30) + 's';
+            cloud.style.animationDuration = (Math.random() * 20 + 25) + 's';
+            cloudsContainer.appendChild(cloud);
+        }
+
+        // Müzik kontrolü
+        let playing = false;
+        const audio = document.getElementById('ilahi');
+        
+        function toggleMusic() {
+            const btn = document.querySelector('.music-btn');
+            if (playing) {
+                audio.pause();
+                btn.textContent = '🎵 İLAHİ (Tıkla)';
+                playing = false;
+            } else {
+                audio.play().then(() => {
+                    btn.textContent = '⏸️ İLAHİ';
+                    playing = true;
+                }).catch((error) => {
+                    console.log('Müzik çalınamadı:', error);
+                    btn.textContent = '🎵 İLAHİ (Hata!)';
+                });
+            }
+        }
+
+        // Sayfa yüklendiğinde müzik butonunu göster
+        window.addEventListener('load', () => {
+            document.querySelector('.music-btn').textContent = '🎵 İLAHİ (Tıkla)';
+        });
+    </script>
+</body>
+</html>
